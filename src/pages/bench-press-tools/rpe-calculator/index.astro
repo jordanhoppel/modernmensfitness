@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import RRGear from '../../../components/RRGear.astro';
 import PPPCta from '../../../components/PPPCta.astro';
 import { percentOfOneRepMax, RPE_VALUES, RPE_MEANINGS, MAX_REPS_TO_FAILURE } from '../../../lib/rpe';
 
@@ -136,6 +137,8 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", "mainE
 
           <h2>Where the Chart Comes From and How Far to Trust It</h2>
           <p>The chart follows the layout popularised by Mike Tuchscherer of Reactive Training Systems. It is an average across many lifters, not a law. Published sources describe it as accurate to within a few percent of 1RM for experienced lifters, and individual lifters can land higher or lower. Judging your own RPE also takes practice, so be most skeptical of it on your first few weeks of using it. If you want a number from a heavy, clean set, use the <a href="/bench-press-tools/1rm-calculator/">1RM calculator</a> and compare.</p>
+
+          <RRGear kind="bench" />
 
           <h2>Frequently Asked Questions</h2>
           {faq.map(f => (

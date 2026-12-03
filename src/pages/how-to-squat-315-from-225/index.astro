@@ -1,5 +1,6 @@
 ---
 import ArticlePage from '../../layouts/ArticlePage.astro';
+import RRGear from '../../components/RRGear.astro';
 
 const faq = [
   {
@@ -35,4 +36,5 @@ const html = "<p><img src=\"/intel/how-to-squat-315-from-225-hero.webp\" alt=\"A
   related={[{"href":"/squat-strength-standards/","label":"Squat strength standards"},{"href":"https://modernprotocol.io/blog/why-your-squat-stopped-going-up","label":"Why your squat stopped going up"},{"href":"https://modernprotocol.io/blog/rep-ranges-for-strength-and-muscle","label":"Best rep ranges for strength, muscle and endurance"}]}
 >
   <Fragment set:html={html} />
+  <RRGear kind="squat" />
 </ArticlePage>

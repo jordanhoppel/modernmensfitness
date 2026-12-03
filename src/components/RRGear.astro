@@ -1,0 +1,55 @@
+---
+// A short, disclosed pointer from a strength page to the matching gear at Rep & Recover, which Jordan owns.
+// No claims about what the gear does: product names and links only.
+interface Props { kind: 'bench' | 'squat' | 'deadlift'; }
+const { kind } = Astro.props;
+const base = 'https://repandrecover.com';
+const utm = `utm_source=modernmensfitness&utm_medium=gear-note&utm_campaign=${kind}`;
+const sets = {
+  bench: {
+    lead: 'Setting up for the bench? These are the bench press pieces I sell at Rep & Recover:',
+    links: [
+      { label: 'Bench Press Bundle', href: '/products/bench-press-bundle' },
+      { label: 'Wrist Wraps', href: '/products/wrist-wraps' },
+      { label: 'All bench press equipment', href: '/collections/bench-press-equipment' },
+    ],
+  },
+  squat: {
+    lead: 'Squat gear I sell at Rep & Recover:',
+    links: [
+      { label: '7mm Neoprene Knee Sleeves', href: '/products/7mm-knee-sleeves' },
+      { label: 'Leather Lever Powerlifting Belt', href: '/products/lever-powerlifting-belt' },
+      { label: 'All squat equipment', href: '/collections/squat-equipment' },
+    ],
+  },
+  deadlift: {
+    lead: 'Deadlift gear I sell at Rep & Recover:',
+    links: [
+      { label: 'Padded Lifting Straps', href: '/products/padded-lifting-straps' },
+      { label: 'Hook Grips with Wrist Wraps', href: '/products/hook-grips-wrist-wraps' },
+      { label: 'Leather Lever Powerlifting Belt', href: '/products/lever-powerlifting-belt' },
+      { label: 'All deadlift equipment', href: '/collections/deadlift-equipment' },
+    ],
+  },
+} as const;
+const s = sets[kind];
+---
+
+<aside class="rr-gear" aria-label="Gear from Rep & Recover">
+  <span class="rr-eyebrow mono">// Gear</span>
+  <p>{s.lead}</p>
+  <ul>
+    {s.links.map((l) => (<li><a href={`${base}${l.href}?${utm}`} rel="noopener">{l.label}</a></li>))}
+  </ul>
+  <p class="rr-note">Rep &amp; Recover is my own store.</p>
+</aside>
+
+<style>
+.rr-gear { margin: 32px 0; padding: 20px 22px; border: 1px solid var(--border); border-left: 3px solid var(--lime); background: var(--surface); }
+.rr-eyebrow { display: block; font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted2); margin-bottom: 8px; }
+.rr-gear p { margin: 0 0 10px; font-size: 0.9rem; }
+.rr-gear ul { margin: 0 0 10px; padding-left: 18px; }
+.rr-gear li { margin: 4px 0; font-size: 0.9rem; }
+.rr-gear a { color: var(--lime); }
+.rr-note { color: var(--muted2); font-size: 0.75rem !important; margin: 0 !important; }
+</style>

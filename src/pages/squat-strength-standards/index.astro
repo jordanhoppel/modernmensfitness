@@ -1,5 +1,6 @@
 ---
 import ArticlePage from '../../layouts/ArticlePage.astro';
+import RRGear from '../../components/RRGear.astro';
 
 const faq = [
   {
@@ -39,4 +40,5 @@ const html = "<p><img src=\"/intel/squat-strength-standards-hero.webp\" alt=\"A 
   related={[{"href":"/deadlift-strength-standards/","label":"Deadlift strength standards"},{"href":"/how-to-squat-315-from-225/","label":"How to squat 315 from 225"},{"href":"https://modernprotocol.io/blog/why-your-squat-stopped-going-up","label":"Why your squat stopped going up"},{"href":"https://modernprotocol.io/tools/strength-standards","label":"Strength standards calculator"}]}
 >
   <Fragment set:html={html} />
+  <RRGear kind="squat" />
 </ArticlePage>

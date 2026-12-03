@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import RRGear from '../../../components/RRGear.astro';
 import PPPCta from '../../../components/PPPCta.astro';
 import { estimateOneRepMax } from '../../../lib/oneRepMax';
 
@@ -198,6 +199,8 @@ const faqSchema = {
           <p><strong>70-80% (6-8 reps)</strong>: Strength-hypertrophy. Builds both size and strength simultaneously. Most versatile training zone.</p>
           <p><strong>60-70% (8-12 reps)</strong>: Hypertrophy. Primary muscle-building zone. Lower neural fatigue allows higher volume.</p>
           <p><strong>50-60% (12-20 reps)</strong>: Muscular endurance. Speed work, technical practice, or conditioning.</p>
+
+          <RRGear kind="bench" />
 
           <h2>Frequently Asked Questions</h2>
           <details class="faq-item">

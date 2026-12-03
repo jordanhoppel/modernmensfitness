@@ -1,5 +1,6 @@
 ---
 import ArticlePage from '../../layouts/ArticlePage.astro';
+import RRGear from '../../components/RRGear.astro';
 
 const faq = [
   {
@@ -39,4 +40,5 @@ const html = "<p><img src=\"/intel/deadlift-strength-standards-hero.webp\" alt=\
   related={[{"href":"/squat-strength-standards/","label":"Squat strength standards"},{"href":"https://modernprotocol.io/blog/how-to-calculate-your-one-rep-max","label":"How to calculate your one-rep max"},{"href":"https://modernprotocol.io/tools/strength-standards","label":"Strength standards calculator"}]}
 >
   <Fragment set:html={html} />
+  <RRGear kind="deadlift" />
 </ArticlePage>

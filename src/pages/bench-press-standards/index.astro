@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import RRGear from '../../components/RRGear.astro';
 import PPPCta from '../../components/PPPCta.astro';
 import data from '../../data/benchStandards.json';
 
@@ -440,6 +441,8 @@ const standardsSchema = [
         </section>
 
         <section id="faq">
+          <RRGear kind="bench" />
+
           <h2>Frequently Asked Questions</h2>
 
           <div class="faq-list">
