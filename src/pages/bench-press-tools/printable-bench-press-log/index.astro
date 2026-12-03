@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const faq = [
+  { q: 'What should I write in a bench press log?', a: 'For each working set write the weight, the reps you got and how hard it felt. The log below has a column for each. Add one line of notes per session for anything that changed, such as grip, sleep or a sore shoulder.' },
+  { q: 'How do I use the RPE column?', a: 'RPE is a 1 to 10 rating of how hard a set was, where 10 means you could not have done another rep. The RPE calculator on this site turns weight, reps and RPE into an estimated max.' },
+  { q: 'Can I print it on one page?', a: 'Yes. The log is laid out to fit one page in portrait. Use the print button, or print from your browser, and pick Fit to page if your printer asks.' },
+];
+const calcSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Printable Bench Press Workout Log",
+  "url": "https://modernmensfitness.com/bench-press-tools/printable-bench-press-log/",
+  "description": "A free printable bench press workout log: weight, reps and RPE for every set, with a notes line for each session.",
+  "author": { "@id": "https://modernmensfitness.com/#jordan-hoppel" }
+};
+const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) };
+const sessions = Array.from({ length: 6 });
+const sets = Array.from({ length: 5 });
+---
+
+<BaseLayout
+  title="Printable Bench Press Workout Log (Free, One Page)"
+  description="A free printable bench press log. Write the weight, reps and RPE for every set, with a notes line for each session. Prints on one page."
+  canonical="https://modernmensfitness.com/bench-press-tools/printable-bench-press-log/"
+  schema={[calcSchema, faqSchema]}
+>
+  <section class="page-hero no-print">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="/">Home</a> <span>›</span>
+        <a href="/bench-press-tools/">Tools</a> <span>›</span>
+        <span>Printable Bench Press Log</span>
+      </nav>
+      <span class="eyebrow">Free Tool</span>
+      <h1>Printable Bench Press<br/><em>Workout Log.</em></h1>
+      <p class="page-sub">Print it, keep it in your gym bag, and write down every set. Weight, reps and RPE, plus a line for notes.</p>
+      <button type="button" class="calc-btn print-btn" id="print-btn">Print the log →</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="log-sheet">
+        <h2 class="log-title">Bench Press Log</h2>
+        <p class="log-head">Name: ____________________ &nbsp; Program: ____________________ &nbsp; Start date: ____________</p>
+        <div class="log-grid">
+          {sessions.map((_, i) => (
+            <table class="log-table">
+              <thead>
+                <tr><th colspan="4">Session {i + 1} &nbsp; Date: ___________</th></tr>
+                <tr><th>Set</th><th>Weight</th><th>Reps</th><th>RPE</th></tr>
+              </thead>
+              <tbody>
+                {sets.map((_, s) => (<tr><td>{s + 1}</td><td></td><td></td><td></td></tr>))}
+                <tr><td colspan="4" class="notes">Notes:</td></tr>
+              </tbody>
+            </table>
+          ))}
+        </div>
+      </div>
+
+      <div class="prose no-print" style="margin-top:48px;">
+        <h2>How to Use the Log</h2>
+        <ul>
+          <li>Write the date at the top of each session box.</li>
+          <li>For every working set, fill in the weight, the reps you got and the RPE, a 1 to 10 rating of how hard it was.</li>
+          <li>Use the notes line for anything that changed: grip, sleep, a sore shoulder.</li>
+          <li>Next session, look at last time's numbers before you load the bar.</li>
+        </ul>
+        <p>Need a number to start from? Use the <a href="/bench-press-tools/1rm-calculator/">1RM calculator</a>, then the <a href="/bench-press-tools/rpe-calculator/">RPE calculator</a> to turn each set into an estimated max.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        {faq.map(f => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.page-hero { background: var(--surface); border-bottom: 1px solid var(--border); padding: 48px 0 40px; }
+.breadcrumb { display: flex; gap: 8px; align-items: center; font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2); margin-bottom: 24px; }
+.breadcrumb a { color: var(--muted2); text-decoration: none; }
+.page-hero h1 { margin: 16px 0 16px; }
+.page-sub { font-size: 1rem; color: var(--muted); max-width: 500px; font-weight: 300; }
+.print-btn { width: auto; margin: 24px 0 0; padding: 14px 28px; }
+.calc-btn { background: var(--lime); color: #0a0a0a; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; border: none; cursor: pointer; }
+.log-sheet { background: #fff; color: #111; padding: 24px; border: 1px solid var(--border); }
+.log-title { color: #111; margin: 0 0 8px; }
+.log-head { color: #111; font-size: 0.85rem; margin: 0 0 16px; }
+.log-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.log-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; color: #111; }
+.log-table th, .log-table td { border: 1px solid #555; padding: 4px 6px; text-align: left; height: 22px; color: #111; background: #fff; }
+.log-table thead th { background: #eee; font-weight: 600; }
+.log-table .notes { height: 36px; vertical-align: top; }
+.faq-item { border: 1px solid var(--border); border-bottom: none; overflow: hidden; }
+.faq-item:last-child { border-bottom: 1px solid var(--border); }
+.faq-item summary { padding: 16px 20px; font-weight: 600; font-size: 0.95rem; cursor: pointer; background: var(--surface); color: var(--text); list-style: none; display: flex; justify-content: space-between; }
+.faq-item summary::after { content: '+'; color: var(--lime); }
+.faq-item[open] summary::after { content: '−'; }
+.faq-item p { padding: 14px 20px; margin: 0; background: var(--card); font-size: 0.875rem; }
+@media (max-width: 900px) { .log-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .log-grid { grid-template-columns: 1fr; } }
+@media print {
+  .no-print, header, nav, footer, .site-header, .site-footer { display: none !important; }
+  .log-sheet { border: none; padding: 0; }
+  .log-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .log-table th, .log-table td { height: 20px; }
+  @page { size: letter portrait; margin: 0.5in; }
+}
+</style>
+
+<script>
+document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+</script>
