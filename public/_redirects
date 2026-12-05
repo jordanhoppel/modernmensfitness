@@ -50,16 +50,16 @@
 # LOCKOUT PAGE CONSOLIDATION → plateau hub
 # ============================================
 /bench-press-weak-at-top-accessory-lifts/    /bench-press-plateau/  301
-/how-to-fix-weak-lockout-bench-press/        /bench-press-plateau/  301
-/best-exercises-to-fix-slow-lockout-bench/   /bench-press-plateau/  301
-/bench-press-weak-at-lockout/                /bench-press-plateau/  301
+/how-to-fix-weak-lockout-bench-press/         /bench-press-plateau/weak-at-lockout/  301
+/best-exercises-to-fix-slow-lockout-bench/    /bench-press-plateau/weak-at-lockout/  301
+/bench-press-weak-at-lockout/                 /bench-press-plateau/weak-at-lockout/  301
 
 # ============================================
 # TRICEPS PAGE CONSOLIDATION → plateau hub
 # ============================================
-/weak-triceps-limiting-heavy-bench-work/     /bench-press-plateau/  301
-/weak-triceps-causing-failed-lockouts/       /bench-press-plateau/  301
-/weak-triceps-bench-press/                   /bench-press-plateau/  301
+/weak-triceps-limiting-heavy-bench-work/      /bench-press-plateau/weak-triceps/  301
+/weak-triceps-causing-failed-lockouts/        /bench-press-plateau/weak-triceps/  301
+/weak-triceps-bench-press/                    /bench-press-plateau/weak-triceps/  301
 
 # ============================================
 # BAR PATH CONSOLIDATION → technique hub
